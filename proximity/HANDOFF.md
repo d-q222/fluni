@@ -71,7 +71,7 @@ together with README.md (how things work), DEMO.md (the demo) and RISKS.md (know
   - Demo run `influenza_none_n1000_d4_s42_73b8452c`.
 
 ## In flight
-Nothing: flu-notify, flu-uwb, flu-lisa2, flu-x, flu-expo, flu-dark, flu-map and flu-sync are all merged. v5 (text-light) mock: `/Users/dqi26/fluni-screens/home-v5/`, still awaiting approval.
+Nothing: flu-notify, flu-uwb, flu-lisa2, flu-x, flu-expo, flu-dark, flu-map and flu-sync are all merged. v5 (text-light) mock: `../fluni-screens/home-v5/`, still awaiting approval.
 
 ## Open decisions for the owner
 1. **Home v5:** "build v5" or changes. Three sub-points:
@@ -111,7 +111,7 @@ Nothing: flu-notify, flu-uwb, flu-lisa2, flu-x, flu-expo, flu-dark, flu-map and 
   over the existing app. Never uninstall; never use `FLUNI_UITEST_RESET` or Delete my data on phones.
 - **Simulators:** never iPhone Duo. Use "iPhone 18 Pro", "FlUni UITest Base", "FlUni Design" or "FlUni Home".
 - **Working style:** the coordinator delegates implementation and UI/device testing to subagents (own worktrees under
-  `/Users/dqi26/fluni-<x>`). Merge (never rebase) into `proximity-work` in `/Users/dqi26/fluni-prox`, push `HEAD:main`,
+  `../fluni-<x>`). Merge (never rebase) into `proximity-work` in `../fluni-prox`, push `HEAD:main`,
   install. Stage specific files only; never `git add -A`.
 - **Commit trailer (owner, 2026-10-18):** end with `Co-Authored-By: Claude <model> <noreply@anthropic.com>`; **no
   Claude-Session line.** The rule is written in `CLAUDE.local.md` (gitignored, copied into each worktree). Use `-m` on

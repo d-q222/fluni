@@ -51,7 +51,7 @@ extending, see "Model"). Read this with `README.md`, `DEMO.md` (the live-demo ru
   - "Air by room" was removed. The experimental airflow view is still reachable with `?view=airflow`.
 - **Phone mock:** mirrors FlUni, in Nunito and Fredoka, with Lisa's tissue alert and her tab bar
   (Today / Map / Me), and night mode.
-  - **Today** is FlUni's new home (owner-approved mock v4: `/Users/dqi26/fluni-screens/home-v2/`; the
+  - **Today** is FlUni's new home (owner-approved mock v4: `../fluni-screens/home-v2/`; the
     real build: `home-built/`):
     - a speech bubble with the tissue;
     - a card with only the big %, the band, and "I don't feel well";
@@ -108,7 +108,7 @@ extending, see "Model"). Read this with `README.md`, `DEMO.md` (the live-demo ru
 
 1. **Phone mock's Today, v5:** the product owner asked FlUni for a text-light pass on the home screens.
    fluni-11 will send the v5 mock once it's approved; then redo Today to match. Until then, the mock
-   matches the v4 build (`/Users/dqi26/fluni-screens/phonecmp3/` side by side), except that the app's
+   matches the v4 build (`../fluni-screens/phonecmp3/` side by side), except that the app's
    timelines now sit about 15 pt further left.
 2. **Gaussian heat as the default again** (product owner): the model session (fluni-01) is making this
    change, keeping Rio's building shading as a Display toggle. Update "What it is now" once it lands.
@@ -132,7 +132,7 @@ Fixed:
 - **Agents** work in their own git worktrees, commit locally, and never push. Review their screenshots
   and numbers, then cherry-pick onto a fresh `origin/main` worktree and push.
 - **Attribution:** Claude-Session trailers are fine in this repo (product owner, 2026-10-18).
-- **Shared tree** `/Users/dqi26/fluni`: other sessions edit it.
+- **Shared tree** (the main checkout): other sessions edit it.
   - Commit only your own paths (`git commit <paths>`).
   - Never `add -A`, stash or rebase there.
   - To sync it, update every upstream-changed file whose working copy still equals the old commit,
