@@ -79,8 +79,8 @@ Nothing: flu-notify, flu-uwb, flu-lisa2, flu-x, flu-expo, flu-dark, flu-map and 
      full sentence stays one tap away);
    - the close-contact bubble "I'm right here." and the strip title "Close contact";
    - short building names, which need a per-building short-name field.
-2. **Fluniversity on Rio's phone.** This third-party app earlier broadcast a contagious-looking beacon in our format
-   (false alerts). Delete it? The owner or Rio does that on the phone; agents never uninstall.
+2. **Fluniversity on a demo phone.** This third-party app earlier broadcast a contagious-looking beacon in our format
+   (false alerts). Delete it? The phone's owner does that; agents never uninstall.
 3. **The model's starting prevalence** now comes from the run (Aiden, 878dc54), not a fixed 2%. Should FlUni's 2%
    baseline follow the run?
 4. **Phone % vs presenter mock %.** The mock shows the campus model's P; the phone shows its own estimate (Rio's
@@ -100,14 +100,12 @@ Nothing: flu-notify, flu-uwb, flu-lisa2, flu-x, flu-expo, flu-dark, flu-map and 
 
 ## Devices and how we work
 - **Phones:** Aiden's and Daniel's have c6d34f1 (keep-awake on); Rio's has bcf5666.
-  - **Daniel's** 17 Pro `00008150-001E213A0C80401C` (U2): healthy. Old contact history is on its timeline.
-  - **Aiden's** 15 `00008120-001458620E63601E`: healthy; **disconnected** at 03:30; at the 3-app free-profile limit.
-  - **Rio's** 14 "iPhone (84)" `00008110-000E491A22A0201E` (U1): locked at 03:40; **3 apps (FlUni, FluniProx,
-    Fluniversity), so no room for a UI test runner.**
-  - Team `A5C3J42JT3`. Error 4016 means a phone is locked.
+  - UDIDs and signing teams stay out of the repo: list phones with `xcrun devicectl list devices`.
+  - Two of the phones are at the 3-app free-profile limit, so they have no room for a UI test runner.
+  - Error 4016 means a phone is locked.
 - **One automation per phone at a time.** Two UI-test runs or installs on one phone collide. The coordinator assigns
   phones.
-- **Install:** Debug with `FLUNI_TEAM=A5C3J42JT3 -allowProvisioningUpdates`, then `xcrun devicectl device install app`
+- **Install:** Debug with `FLUNI_TEAM=<your team ID> -allowProvisioningUpdates`, then `xcrun devicectl device install app`
   over the existing app. Never uninstall; never use `FLUNI_UITEST_RESET` or Delete my data on phones.
 - **Simulators:** never iPhone Duo. Use "iPhone 18 Pro", "FlUni UITest Base", "FlUni Design" or "FlUni Home".
 - **Working style:** the coordinator delegates implementation and UI/device testing to subagents (own worktrees under

@@ -2,7 +2,7 @@
 # rec.sh <template> <out.trace> <seconds> [app args...]: cold-launch FlUni on $DEV under an Instruments template.
 # Always a test launch (-skipOnboarding YES: the owner's saved data is neither read nor written) with -keepAwake YES.
 # Retries up to 3 times if FlUni exits before the time limit.
-DEV=${DEV:-00008150-001E213A0C80401C}
+DEV=${DEV:?set DEV to a phone UDID, see: xcrun devicectl list devices}
 T="$1"; O="$2"; S="$3"; shift 3
 for try in 1 2 3; do
   PID=$(xcrun devicectl device info processes --device $DEV 2>/dev/null | grep 'FlUni.app/FlUni' | awk '{print $1}' | head -1)

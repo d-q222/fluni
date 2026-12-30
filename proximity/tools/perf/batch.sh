@@ -2,7 +2,7 @@
 # batch.sh <before.app> <after.app> <outdir>: the perf before/after set on one phone (~35 min). See README.md.
 set -u
 HERE="$(cd "$(dirname "$0")" && pwd)"; BEFORE="$1"; AFTER="$2"; OUT="$3"; mkdir -p "$OUT"; cd "$OUT"
-DEV=${DEV:-00008150-001E213A0C80401C}; export DEV
+DEV=${DEV:?set DEV to a phone UDID, see: xcrun devicectl list devices}; export DEV
 for T in before after; do
   APP=$BEFORE; [ $T = after ] && APP=$AFTER
   xcrun devicectl device install app --device $DEV "$APP" >/dev/null 2>&1 && echo "installed $T" || { echo "INSTALL FAILED $T"; exit 1; }
